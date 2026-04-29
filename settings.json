@@ -1,0 +1,147 @@
+{
+  "permissions": {
+    "allow": [
+      
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.env)",
+      "Read(**/.envrc)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Read(**/*.p8)",
+      "Read(**/*.pkcs12)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Read(**/*secret*)",
+      "Read(**/*credentials*)",
+      "Read(**/*token*)",
+      "Read(**/id_rsa*)",
+      "Read(**/id_ed25519*)",
+      "Read(**/id_ecdsa*)",
+      "Read(**/known_hosts)",
+      "Read(**/.dev.vars)",
+      "Read(**/secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)",
+      "Read(~/Library/Application Support/MetaMask/**)",
+      "Read(~/Library/Application Support/Exodus/**)",
+      "Read(~/Library/Application Support/Phantom/**)",
+      "Read(~/Library/Application Support/Solflare/**)",
+      "Read(~/Library/Application Support/Electrum/**)",
+      "Read(~/.electrum/**)",
+      "Write(**/.env)",
+      "Write(**/.env.*)",
+      "Write(**/*.env)",
+      "Write(**/.envrc)",
+      "Write(**/*.pem)",
+      "Write(**/*.key)",
+      "Write(**/*.p12)",
+      "Write(**/*.pfx)",
+      "Write(**/*.p8)",
+      "Write(**/*.pkcs12)",
+      "Write(**/*.jks)",
+      "Write(**/*.keystore)",
+      "Write(**/*secret*)",
+      "Write(**/*credentials*)",
+      "Write(**/*token*)",
+      "Write(**/id_rsa*)",
+      "Write(**/id_ed25519*)",
+      "Write(**/id_ecdsa*)",
+      "Write(**/known_hosts)",
+      "Write(**/.dev.vars)",
+      "Write(**/secrets/**)",
+      "Write(~/.ssh/**)",
+      "Write(~/.aws/**)",
+      "Write(~/.gnupg/**)",
+      "Write(~/.kube/**)",
+      "Write(~/.azure/**)",
+      "Write(~/.config/gcloud/**)",
+      "Write(~/.docker/config.json)",
+      "Write(~/.npmrc)",
+      "Write(~/.pypirc)",
+      "Write(~/.netrc)",
+      "Write(~/.git-credentials)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(**/*.pem)",
+      "Edit(**/*.key)",
+      "Edit(**/*secret*)",
+      "Edit(**/*credentials*)",
+      "Edit(~/.bashrc)",
+      "Edit(~/.zshrc)",
+      "Edit(~/.bash_profile)",
+      "Edit(~/.zprofile)",
+      "Edit(~/.profile)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Edit(**/*.env)",
+      "Edit(**/.envrc)",
+      "Edit(**/*.p12)",
+      "Edit(**/*.pfx)",
+      "Edit(**/*.p8)",
+      "Edit(**/*.pkcs12)",
+      "Edit(**/*.jks)",
+      "Edit(**/*.keystore)",
+      "Edit(**/*token*)",
+      "Edit(**/id_rsa*)",
+      "Edit(**/id_ed25519*)",
+      "Edit(**/id_ecdsa*)",
+      "Edit(**/known_hosts)",
+      "Edit(**/.dev.vars)",
+      "Edit(**/secrets/**)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.gnupg/**)",
+      "Edit(~/.kube/**)",
+      "Edit(~/.azure/**)",
+      "Edit(~/.config/gcloud/**)",
+      "Edit(~/.docker/config.json)",
+      "Edit(~/.npmrc)",
+      "Edit(~/.pypirc)",
+      "Edit(~/.netrc)",
+      "Edit(~/.git-credentials)"
+    ],
+    "additionalDirectories": [
+      "/private/tmp"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+    "matcher": "Bash|Read|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/secret-guard/secret-guard.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/scan-secrets/scan-secrets.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "theme": "dark-daltonized"
+}
